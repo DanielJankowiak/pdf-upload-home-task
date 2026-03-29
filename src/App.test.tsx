@@ -1,9 +1,14 @@
-import React from 'react';
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
-  render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+describe('App Component Integration', () => {
+  it('renders the SignDoc application layout correctly', () => {
+    render(<App />);
+
+    const heroTitle = screen.getByText(/Sign your/i);
+    expect(heroTitle).toBeInTheDocument();
+
+    const uploadStep = screen.getByText('Upload');
+    expect(uploadStep).toBeInTheDocument();
+  });
 });
